@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PnMaterials.Contracts/PnMaterials.Contracts.csproj" />
+    <Project Path="src/PnMaterials.Domain/PnMaterials.Domain.csproj" />
+    <Project Path="src/PnMaterials.Infrastructure/PnMaterials.Infrastructure.csproj" />
+    <Project Path="src/PnMaterials.WebApi/PnMaterials.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/PnMaterials.Client/">
+    <Project Path="src/PnMaterials.Client/PnMaterials.Client/PnMaterials.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PnMaterials.Domain.Tests/PnMaterials.Domain.Tests.csproj" />
+    <Project Path="tests/PnMaterials.WebApi.Tests/PnMaterials.WebApi.Tests.csproj" />
+  </Folder>
+</Solution>

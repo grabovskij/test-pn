@@ -1,0 +1,15 @@
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Infrastructure.deps.json
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Infrastructure.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Infrastructure.pdb
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Domain.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Domain.pdb
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.csproj.AssemblyReference.cache
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.AssemblyInfoInputs.cache
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.AssemblyInfo.cs
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMateri.1FC5ADD1.Up2Date
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/refint/PnMaterials.Infrastructure.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.pdb
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/ref/PnMaterials.Infrastructure.dll

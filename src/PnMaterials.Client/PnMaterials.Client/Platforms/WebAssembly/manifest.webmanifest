@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "PnMaterials.Client",
+  "display": "standalone",
+  "name": "PnMaterials.Client",
+  "short_name": "PnMaterials.Client",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

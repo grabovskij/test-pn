@@ -1,0 +1,11 @@
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/bin/Debug/net10.0/PnMaterials.Domain.deps.json
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/bin/Debug/net10.0/PnMaterials.Domain.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/bin/Debug/net10.0/PnMaterials.Domain.pdb
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.AssemblyInfoInputs.cache
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.AssemblyInfo.cs
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.csproj.CoreCompileInputs.cache
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/refint/PnMaterials.Domain.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/PnMaterials.Domain.pdb
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/obj/Debug/net10.0/ref/PnMaterials.Domain.dll

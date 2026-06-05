@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PnMaterials.Domain\PnMaterials.Domain.csproj" />
+    <ProjectReference Include="..\..\src\PnMaterials.Infrastructure\PnMaterials.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PnMaterials.WebApi.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5e9039170059e0d43b1f958e9594397e6407f57b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2d40a15a30d3e37fd0a1aec02ee219582d12a18")]
 [assembly: System.Reflection.AssemblyProductAttribute("PnMaterials.WebApi.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PnMaterials.WebApi.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

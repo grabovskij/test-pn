@@ -403,6 +403,19 @@
         "runtime": {
           "bin/placeholder/PnMaterials.Domain.dll": {}
         }
+      },
+      "PnMaterials.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "PnMaterials.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PnMaterials.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PnMaterials.Infrastructure.dll": {}
+        }
       }
     }
   },
@@ -918,12 +931,18 @@
       "type": "project",
       "path": "../../src/PnMaterials.Domain/PnMaterials.Domain.csproj",
       "msbuildProject": "../../src/PnMaterials.Domain/PnMaterials.Domain.csproj"
+    },
+    "PnMaterials.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../../src/PnMaterials.Infrastructure/PnMaterials.Infrastructure.csproj",
+      "msbuildProject": "../../src/PnMaterials.Infrastructure/PnMaterials.Infrastructure.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "Microsoft.NET.Test.Sdk >= 17.14.1",
       "PnMaterials.Domain >= 1.0.0",
+      "PnMaterials.Infrastructure >= 1.0.0",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
       "xunit.runner.visualstudio >= 3.1.4"
@@ -957,6 +976,9 @@
           "projectReferences": {
             "/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/PnMaterials.Domain.csproj": {
               "projectPath": "/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Domain/PnMaterials.Domain.csproj"
+            },
+            "/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/PnMaterials.Infrastructure.csproj": {
+              "projectPath": "/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/PnMaterials.Infrastructure.csproj"
             }
           }
         }

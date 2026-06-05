@@ -10,6 +10,7 @@
         "dependencies": {
           "Microsoft.NET.Test.Sdk": "17.14.1",
           "PnMaterials.Domain": "1.0.0",
+          "PnMaterials.Infrastructure": "1.0.0",
           "xunit": "2.9.3"
         },
         "runtime": {
@@ -338,6 +339,17 @@
             "fileVersion": "1.0.0.0"
           }
         }
+      },
+      "PnMaterials.Infrastructure/1.0.0": {
+        "dependencies": {
+          "PnMaterials.Domain": "1.0.0"
+        },
+        "runtime": {
+          "PnMaterials.Infrastructure.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -425,6 +437,11 @@
       "hashPath": "xunit.extensibility.execution.2.9.3.nupkg.sha512"
     },
     "PnMaterials.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PnMaterials.Infrastructure/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

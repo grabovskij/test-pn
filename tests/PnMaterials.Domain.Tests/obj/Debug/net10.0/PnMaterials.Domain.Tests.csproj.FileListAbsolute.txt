@@ -97,3 +97,5 @@
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Domain.Tests/obj/Debug/net10.0/PnMaterials.Domain.Tests.pdb
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Domain.Tests/obj/Debug/net10.0/PnMaterials.Domain.Tests.genruntimeconfig.cache
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Domain.Tests/obj/Debug/net10.0/ref/PnMaterials.Domain.Tests.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Domain.Tests/bin/Debug/net10.0/PnMaterials.Infrastructure.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Domain.Tests/bin/Debug/net10.0/PnMaterials.Infrastructure.pdb

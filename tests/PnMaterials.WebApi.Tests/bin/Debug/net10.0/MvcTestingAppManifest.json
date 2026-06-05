@@ -1,0 +1,6 @@
+{
+  "PnMaterials.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/leonidgrabovskij\/Desktop\/test\/src\/PnMaterials.Contracts",
+  "PnMaterials.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/leonidgrabovskij\/Desktop\/test\/src\/PnMaterials.Domain",
+  "PnMaterials.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/leonidgrabovskij\/Desktop\/test\/src\/PnMaterials.Infrastructure",
+  "PnMaterials.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/leonidgrabovskij\/Desktop\/test\/src\/PnMaterials.WebApi"
+}

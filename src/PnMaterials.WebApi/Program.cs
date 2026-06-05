@@ -27,6 +27,7 @@ builder.Services.AddSingleton<IRequestNumberGenerator, SequentialRequestNumberGe
 // Репозитории (in-memory, singleton для сохранения состояния в памяти)
 builder.Services.AddSingleton<IMaterialGroupRepository, InMemoryMaterialGroupRepository>();
 builder.Services.AddSingleton<IMaterialRepository, InMemoryMaterialRepository>();
+builder.Services.AddSingleton<IPurchaseRequestRepository, InMemoryPurchaseRequestRepository>();
 
 builder.Services.AddOpenApi();
 

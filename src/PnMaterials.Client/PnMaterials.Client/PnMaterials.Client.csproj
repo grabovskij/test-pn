@@ -1,5 +1,9 @@
 <Project Sdk="Uno.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\PnMaterials.Contracts\PnMaterials.Contracts.csproj" />
   </ItemGroup>
   <PropertyGroup>

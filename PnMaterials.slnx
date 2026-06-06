@@ -11,5 +11,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/PnMaterials.Domain.Tests/PnMaterials.Domain.Tests.csproj" />
     <Project Path="tests/PnMaterials.WebApi.Tests/PnMaterials.WebApi.Tests.csproj" />
+    <Project Path="tests/PnMaterials.Client.Tests/PnMaterials.Client.Tests.csproj" />
   </Folder>
 </Solution>

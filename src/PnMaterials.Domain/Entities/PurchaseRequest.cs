@@ -24,6 +24,11 @@ public sealed class PurchaseRequest
     private readonly List<PurchaseRequestItem> _items;
     public IReadOnlyList<PurchaseRequestItem> Items => _items;
 
+    /// <summary>Конструктор для EF Core (материализация из БД).</summary>
+#pragma warning disable CS8618
+    private PurchaseRequest() { _items = []; }
+#pragma warning restore CS8618
+
     public PurchaseRequest(
         string number,
         DateTime createdAt,

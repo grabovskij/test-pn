@@ -22,6 +22,7 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(System.Text.Json.JsonNamingPolicy.CamelCase));
     });
 
+// --- Вариант 1: In-memory (по умолчанию) ---
 // Генераторы кодов/номеров
 builder.Services.AddSingleton<IMaterialCodeGenerator, SequentialMaterialCodeGenerator>();
 builder.Services.AddSingleton<IRequestNumberGenerator, SequentialRequestNumberGenerator>();
@@ -30,6 +31,10 @@ builder.Services.AddSingleton<IRequestNumberGenerator, SequentialRequestNumberGe
 builder.Services.AddSingleton<IMaterialGroupRepository, InMemoryMaterialGroupRepository>();
 builder.Services.AddSingleton<IMaterialRepository, InMemoryMaterialRepository>();
 builder.Services.AddSingleton<IPurchaseRequestRepository, InMemoryPurchaseRequestRepository>();
+
+// --- Вариант 2: EF Core + MSSQL (раскомментировать и убрать вариант 1) ---
+// builder.Services.AddEfCoreInfrastructure(
+//     builder.Configuration.GetConnectionString("PnMaterials")!);
 
 // Аутентификация: временная dev-заглушка, пропускающая все запросы.
 // TODO: Заменить DevBypassAuthHandler на реальную схему (например, JWT Bearer):

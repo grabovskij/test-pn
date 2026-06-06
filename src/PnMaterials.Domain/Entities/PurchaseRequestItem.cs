@@ -14,6 +14,11 @@ public sealed class PurchaseRequestItem
     public decimal Quantity { get; }
     public string? Note { get; }
 
+    /// <summary>Конструктор для EF Core (материализация из БД).</summary>
+#pragma warning disable CS8618
+    private PurchaseRequestItem() { }
+#pragma warning restore CS8618
+
     public PurchaseRequestItem(
         string materialCode,
         string materialName,

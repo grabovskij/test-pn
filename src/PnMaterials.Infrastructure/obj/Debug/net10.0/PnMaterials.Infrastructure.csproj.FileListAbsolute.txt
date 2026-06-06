@@ -13,3 +13,5 @@
 /Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/refint/PnMaterials.Infrastructure.dll
 /Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.pdb
 /Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/ref/PnMaterials.Infrastructure.dll
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/bin/Debug/net10.0/PnMaterials.Infrastructure.runtimeconfig.json
+/Users/leonidgrabovskij/Desktop/test/src/PnMaterials.Infrastructure/obj/Debug/net10.0/PnMaterials.Infrastructure.genruntimeconfig.cache

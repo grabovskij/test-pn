@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
@@ -20,6 +21,22 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PnMaterials.Contracts\PnMaterials.Contracts.csproj" />
+  </ItemGroup>
+
+  <!-- Исходники ViewModel из Client включены как linked-файлы,
+       т.к. Client таргетит net10.0-desktop (Uno SDK) и не может быть
+       добавлен как ProjectReference в стандартный net10.0 тест-проект. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\ObservableObject.cs" Link="ViewModels\ObservableObject.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\RelayCommand.cs" Link="ViewModels\RelayCommand.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\CardViewModelBase.cs" Link="ViewModels\CardViewModelBase.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\MaterialGroupCardViewModel.cs" Link="ViewModels\MaterialGroupCardViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\MaterialGroupListViewModel.cs" Link="ViewModels\MaterialGroupListViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\PurchaseRequestCardViewModel.cs" Link="ViewModels\PurchaseRequestCardViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\PurchaseRequestListViewModel.cs" Link="ViewModels\PurchaseRequestListViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\Result.cs" Link="Services\Result.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\IMaterialGroupApiClient.cs" Link="Services\IMaterialGroupApiClient.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\IPurchaseRequestApiClient.cs" Link="Services\IPurchaseRequestApiClient.cs" />
   </ItemGroup>
 
 </Project>

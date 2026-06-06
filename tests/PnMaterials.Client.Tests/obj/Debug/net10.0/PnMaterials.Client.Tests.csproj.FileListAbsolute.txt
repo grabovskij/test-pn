@@ -97,3 +97,8 @@
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/obj/Debug/net10.0/PnMaterials.Client.Tests.pdb
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/obj/Debug/net10.0/PnMaterials.Client.Tests.genruntimeconfig.cache
 /Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/obj/Debug/net10.0/ref/PnMaterials.Client.Tests.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/bin/Debug/net10.0/Castle.Core.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/bin/Debug/net10.0/NSubstitute.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/bin/Debug/net10.0/System.Diagnostics.EventLog.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/bin/Debug/net10.0/runtimes/win/lib/net6.0/System.Diagnostics.EventLog.Messages.dll
+/Users/leonidgrabovskij/Desktop/test/tests/PnMaterials.Client.Tests/bin/Debug/net10.0/runtimes/win/lib/net6.0/System.Diagnostics.EventLog.dll

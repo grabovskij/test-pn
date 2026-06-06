@@ -1,0 +1,66 @@
+<Page x:Class="PnMaterials.Client.Views.MaterialGroupCardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+  <Grid Padding="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Заголовок карточки -->
+    <TextBlock Grid.Row="0"
+               Text="{Binding Title}"
+               Style="{ThemeResource TitleTextBlockStyle}"
+               Margin="0,0,0,16" />
+
+    <!-- Toolbar (#536): Режим, Сохранить, Обновить, Выйти -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+      <Button Content="Редактирование" Command="{Binding ToggleEditModeCommand}" />
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" />
+      <Button Content="Обновить" Command="{Binding RefreshCommand}" />
+      <Button Content="Выйти" Command="{Binding ExitCommand}" />
+    </StackPanel>
+
+    <!-- Общая ошибка -->
+    <TextBlock Grid.Row="2"
+               Text="{Binding ErrorMessage}"
+               Foreground="Red"
+               Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}"
+               TextWrapping="Wrap"
+               Margin="0,0,0,8" />
+
+    <!-- Поля карточки -->
+    <StackPanel Grid.Row="3" Spacing="16" MaxWidth="500" HorizontalAlignment="Left">
+      <!-- Наименование группы -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="Наименование группы" Style="{ThemeResource CaptionTextBlockStyle}" />
+        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 IsReadOnly="{Binding IsViewMode}"
+                 MaxLength="40" />
+        <TextBlock Text="{Binding NameError}"
+                   Foreground="Red"
+                   Style="{ThemeResource CaptionTextBlockStyle}"
+                   Visibility="{Binding HasNameError, Converter={StaticResource BoolToVisibilityConverter}}" />
+      </StackPanel>
+
+      <!-- Описание -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="Описание" Style="{ThemeResource CaptionTextBlockStyle}" />
+        <TextBox Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 IsReadOnly="{Binding IsViewMode}"
+                 MaxLength="200"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 Height="100" />
+        <TextBlock Text="{Binding DescriptionError}"
+                   Foreground="Red"
+                   Style="{ThemeResource CaptionTextBlockStyle}"
+                   Visibility="{Binding HasDescriptionError, Converter={StaticResource BoolToVisibilityConverter}}" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Page>

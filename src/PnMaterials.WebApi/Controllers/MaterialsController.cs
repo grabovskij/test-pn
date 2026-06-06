@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PnMaterials.Contracts;
 using PnMaterials.Contracts.Dto;
@@ -5,6 +6,7 @@ using PnMaterials.Domain.Entities;
 using PnMaterials.Domain.Enums;
 using PnMaterials.Domain.Exceptions;
 using PnMaterials.Domain.Repositories;
+using PnMaterials.WebApi.Authorization;
 
 namespace PnMaterials.WebApi.Controllers;
 
@@ -20,6 +22,7 @@ public sealed class MaterialsController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsRead)]
     public async Task<ApiResponse<IReadOnlyList<MaterialDto>>> GetAllAsync()
     {
         var materials = await _repository.GetAllAsync();
@@ -28,6 +31,7 @@ public sealed class MaterialsController : ControllerBase
     }
 
     [HttpGet("{code}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsRead)]
     public async Task<ApiResponse<MaterialDto>> GetByCodeAsync(string code)
     {
         var material = await _repository.GetByCodeAsync(code)
@@ -37,6 +41,7 @@ public sealed class MaterialsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<MaterialDto>> CreateAsync([FromBody] CreateMaterialDto dto)
     {
         var unit = ParseUnit(dto.Unit);
@@ -45,6 +50,7 @@ public sealed class MaterialsController : ControllerBase
     }
 
     [HttpPut("{code}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<MaterialDto>> UpdateAsync(string code, [FromBody] UpdateMaterialDto dto)
     {
         var material = await _repository.GetByCodeAsync(code)
@@ -57,6 +63,7 @@ public sealed class MaterialsController : ControllerBase
     }
 
     [HttpDelete("{code}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<object?>> DeleteAsync(string code)
     {
         _ = await _repository.GetByCodeAsync(code)

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PnMaterials.Contracts;
 using PnMaterials.Contracts.Dto;
@@ -5,6 +6,7 @@ using PnMaterials.Domain.Entities;
 using PnMaterials.Domain.Enums;
 using PnMaterials.Domain.Exceptions;
 using PnMaterials.Domain.Repositories;
+using PnMaterials.WebApi.Authorization;
 
 namespace PnMaterials.WebApi.Controllers;
 
@@ -20,6 +22,7 @@ public sealed class PurchaseRequestsController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Policy = PolicyNames.Policies.RequestsRead)]
     public async Task<ApiResponse<IReadOnlyList<PurchaseRequestDto>>> GetAllAsync()
     {
         var requests = await _repository.GetAllAsync();
@@ -28,6 +31,7 @@ public sealed class PurchaseRequestsController : ControllerBase
     }
 
     [HttpGet("{number}")]
+    [Authorize(Policy = PolicyNames.Policies.RequestsRead)]
     public async Task<ApiResponse<PurchaseRequestDto>> GetByNumberAsync(string number)
     {
         var request = await _repository.GetByNumberAsync(number)
@@ -37,6 +41,7 @@ public sealed class PurchaseRequestsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = PolicyNames.Policies.RequestsWrite)]
     public async Task<ApiResponse<PurchaseRequestDto>> CreateAsync([FromBody] CreatePurchaseRequestDto dto)
     {
         var items = dto.Items.Select(i =>
@@ -50,6 +55,7 @@ public sealed class PurchaseRequestsController : ControllerBase
     }
 
     [HttpPut("{number}")]
+    [Authorize(Policy = PolicyNames.Policies.RequestsWrite)]
     public async Task<ApiResponse<PurchaseRequestDto>> UpdateAsync(string number, [FromBody] UpdatePurchaseRequestDto dto)
     {
         var request = await _repository.GetByNumberAsync(number)
@@ -61,6 +67,7 @@ public sealed class PurchaseRequestsController : ControllerBase
     }
 
     [HttpPost("{number}/status")]
+    [Authorize(Policy = PolicyNames.Policies.RequestsChangeStatus)]
     public async Task<ApiResponse<PurchaseRequestDto>> ChangeStatusAsync(
         string number,
         [FromBody] ChangeStatusDto dto)

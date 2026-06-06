@@ -1,7 +1,9 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication;
 using PnMaterials.Domain.Repositories;
 using PnMaterials.Domain.Services;
 using PnMaterials.Infrastructure.Repositories;
+using PnMaterials.WebApi.Authorization;
 using PnMaterials.WebApi.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,6 +31,30 @@ builder.Services.AddSingleton<IMaterialGroupRepository, InMemoryMaterialGroupRep
 builder.Services.AddSingleton<IMaterialRepository, InMemoryMaterialRepository>();
 builder.Services.AddSingleton<IPurchaseRequestRepository, InMemoryPurchaseRequestRepository>();
 
+// Аутентификация: временная dev-заглушка, пропускающая все запросы.
+// TODO: Заменить DevBypassAuthHandler на реальную схему (например, JWT Bearer):
+//   builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+//       .AddJwtBearer(options => { /* настройки токена */ });
+// После замены удалить DevBypassAuthHandler.
+builder.Services.AddAuthentication(DevBypassAuthHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, DevBypassAuthHandler>(DevBypassAuthHandler.SchemeName, null);
+
+// Авторизация: регистрация политик с привязкой к claim'ам.
+// Каждая политика требует наличия соответствующего claim'а у пользователя.
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(PolicyNames.Policies.MaterialsRead, policy =>
+        policy.RequireClaim(PolicyNames.Claims.MaterialsRead));
+    options.AddPolicy(PolicyNames.Policies.MaterialsWrite, policy =>
+        policy.RequireClaim(PolicyNames.Claims.MaterialsWrite));
+    options.AddPolicy(PolicyNames.Policies.RequestsRead, policy =>
+        policy.RequireClaim(PolicyNames.Claims.RequestsRead));
+    options.AddPolicy(PolicyNames.Policies.RequestsWrite, policy =>
+        policy.RequireClaim(PolicyNames.Claims.RequestsWrite));
+    options.AddPolicy(PolicyNames.Policies.RequestsChangeStatus, policy =>
+        policy.RequireClaim(PolicyNames.Claims.RequestsChangeStatus));
+});
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -40,6 +66,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
+
+// TODO: При подключении реальной аутентификации UseAuthentication/UseAuthorization
+// будут вызваны автоматически фреймворком (.NET 10+), либо можно вызвать явно:
+//   app.UseAuthentication();
+//   app.UseAuthorization();
+// Сейчас используется DevBypassAuthHandler — эндпоинты открыты для всех.
+
 app.MapControllers();
 
 app.Run();

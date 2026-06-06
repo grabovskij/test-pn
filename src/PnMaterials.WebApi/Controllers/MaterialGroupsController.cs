@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PnMaterials.Contracts;
 using PnMaterials.Contracts.Dto;
 using PnMaterials.Domain.Entities;
 using PnMaterials.Domain.Exceptions;
 using PnMaterials.Domain.Repositories;
+using PnMaterials.WebApi.Authorization;
 
 namespace PnMaterials.WebApi.Controllers;
 
@@ -19,6 +21,7 @@ public sealed class MaterialGroupsController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsRead)]
     public async Task<ApiResponse<IReadOnlyList<MaterialGroupDto>>> GetAllAsync()
     {
         var groups = await _repository.GetAllAsync();
@@ -27,6 +30,7 @@ public sealed class MaterialGroupsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsRead)]
     public async Task<ApiResponse<MaterialGroupDto>> GetByIdAsync(Guid id)
     {
         var group = await _repository.GetByIdAsync(id)
@@ -36,6 +40,7 @@ public sealed class MaterialGroupsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<MaterialGroupDto>> CreateAsync([FromBody] CreateMaterialGroupDto dto)
     {
         var group = new MaterialGroup(Guid.NewGuid(), dto.Name, dto.Description);
@@ -44,6 +49,7 @@ public sealed class MaterialGroupsController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<MaterialGroupDto>> UpdateAsync(Guid id, [FromBody] UpdateMaterialGroupDto dto)
     {
         var group = await _repository.GetByIdAsync(id)
@@ -55,6 +61,7 @@ public sealed class MaterialGroupsController : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = PolicyNames.Policies.MaterialsWrite)]
     public async Task<ApiResponse<object?>> DeleteAsync(Guid id)
     {
         _ = await _repository.GetByIdAsync(id)

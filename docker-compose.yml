@@ -1,0 +1,15 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    # sqlcmd отсутствует в Azure SQL Edge — healthcheck не используется,
+    # готовность БД проверяется retry-логикой EF Core при старте.
+
+volumes:
+  mssql-data:

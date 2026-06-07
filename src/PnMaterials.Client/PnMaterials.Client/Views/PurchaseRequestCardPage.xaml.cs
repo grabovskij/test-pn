@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using PnMaterials.Client.Services.Api;
 using PnMaterials.Client.ViewModels;
 
@@ -11,7 +12,9 @@ public sealed partial class PurchaseRequestCardPage : Page
     {
         this.InitializeComponent();
 
-        _viewModel = new PurchaseRequestCardViewModel(new StubPurchaseRequestApiClient());
+        var apiClient = App.Services?.GetService<IPurchaseRequestApiClient>()
+                        ?? new StubPurchaseRequestApiClient();
+        _viewModel = new PurchaseRequestCardViewModel(apiClient);
         DataContext = _viewModel;
 
         _viewModel.ExitAction = () =>

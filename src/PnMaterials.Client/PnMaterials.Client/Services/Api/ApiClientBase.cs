@@ -27,26 +27,63 @@ public abstract class ApiClientBase
 
     protected async Task<Result<T>> GetAsync<T>(string url)
     {
-        var response = await _http.GetAsync(url);
-        return await ParseResponseAsync<T>(response);
+        try
+        {
+            var response = await _http.GetAsync(url);
+            return await ParseResponseAsync<T>(response);
+        }
+        catch (HttpRequestException ex)
+        {
+            return ConnectionError<T>(ex);
+        }
     }
 
     protected async Task<Result<T>> PostAsync<T>(string url, object body)
     {
-        var response = await _http.PostAsJsonAsync(url, body, JsonOptions);
-        return await ParseResponseAsync<T>(response);
+        try
+        {
+            var response = await _http.PostAsJsonAsync(url, body, JsonOptions);
+            return await ParseResponseAsync<T>(response);
+        }
+        catch (HttpRequestException ex)
+        {
+            return ConnectionError<T>(ex);
+        }
     }
 
     protected async Task<Result<T>> PutAsync<T>(string url, object body)
     {
-        var response = await _http.PutAsJsonAsync(url, body, JsonOptions);
-        return await ParseResponseAsync<T>(response);
+        try
+        {
+            var response = await _http.PutAsJsonAsync(url, body, JsonOptions);
+            return await ParseResponseAsync<T>(response);
+        }
+        catch (HttpRequestException ex)
+        {
+            return ConnectionError<T>(ex);
+        }
     }
 
     protected async Task<Result<T>> DeleteAsync<T>(string url)
     {
-        var response = await _http.DeleteAsync(url);
-        return await ParseResponseAsync<T>(response);
+        try
+        {
+            var response = await _http.DeleteAsync(url);
+            return await ParseResponseAsync<T>(response);
+        }
+        catch (HttpRequestException ex)
+        {
+            return ConnectionError<T>(ex);
+        }
+    }
+
+    private static Result<T> ConnectionError<T>(HttpRequestException ex)
+    {
+        return Result<T>.Failure(new ApiError
+        {
+            Code = ErrorCodes.InternalError,
+            Message = $"Не удалось подключиться к серверу: {ex.Message}"
+        });
     }
 
     private static async Task<Result<T>> ParseResponseAsync<T>(HttpResponseMessage response)

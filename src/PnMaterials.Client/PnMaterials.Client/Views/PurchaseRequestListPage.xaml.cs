@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using PnMaterials.Client.Services.Api;
 using PnMaterials.Client.ViewModels;
 using PnMaterials.Contracts.Dto;
@@ -12,7 +13,9 @@ public sealed partial class PurchaseRequestListPage : Page
     {
         this.InitializeComponent();
 
-        _viewModel = new PurchaseRequestListViewModel(new StubPurchaseRequestApiClient());
+        var apiClient = App.Services?.GetService<IPurchaseRequestApiClient>()
+                        ?? new StubPurchaseRequestApiClient();
+        _viewModel = new PurchaseRequestListViewModel(apiClient);
         DataContext = _viewModel;
 
         _viewModel.OpenRequestAction = number =>

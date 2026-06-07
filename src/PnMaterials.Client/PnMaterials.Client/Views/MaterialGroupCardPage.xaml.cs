@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using PnMaterials.Client.Services.Api;
 using PnMaterials.Client.ViewModels;
 
@@ -11,7 +12,9 @@ public sealed partial class MaterialGroupCardPage : Page
     {
         this.InitializeComponent();
 
-        _viewModel = new MaterialGroupCardViewModel(new StubMaterialGroupApiClient());
+        var apiClient = App.Services?.GetService<IMaterialGroupApiClient>()
+                        ?? new StubMaterialGroupApiClient();
+        _viewModel = new MaterialGroupCardViewModel(apiClient);
         DataContext = _viewModel;
 
         _viewModel.ExitAction = () =>

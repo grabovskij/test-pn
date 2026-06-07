@@ -6,6 +6,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\PnMaterials.Contracts\PnMaterials.Contracts.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".env" CopyToOutputDirectory="PreserveNewest" Condition="Exists('.env')" />
+  </ItemGroup>
   <PropertyGroup>
     <TargetFrameworks>net10.0-desktop</TargetFrameworks>
 

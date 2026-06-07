@@ -1,5 +1,8 @@
 using System;
+using System.IO;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using PnMaterials.Client.Services.Api;
 using Uno.Resizetizer;
 
 namespace PnMaterials.Client;
@@ -15,10 +18,18 @@ public partial class App : Application
         this.InitializeComponent();
     }
 
+    /// <summary>
+    /// DI-контейнер с зарегистрированными API-клиентами.
+    /// </summary>
+    public static IServiceProvider? Services { get; private set; }
+
     protected Window? MainWindow { get; private set; }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        LoadDotEnv();
+        ConfigureServices();
+
         MainWindow = new Window();
 #if DEBUG
         MainWindow.UseStudio();
@@ -129,5 +140,35 @@ public partial class App : Application
         global::Uno.UI.Adapter.Microsoft.Extensions.Logging.LoggingAdapter.Initialize();
 #endif
 #endif
+    }
+
+    private static void LoadDotEnv()
+    {
+        var envPath = Path.Combine(AppContext.BaseDirectory, ".env");
+        if (!File.Exists(envPath)) return;
+
+        foreach (var line in File.ReadAllLines(envPath))
+        {
+            var trimmed = line.Trim();
+            if (string.IsNullOrEmpty(trimmed) || trimmed.StartsWith('#')) continue;
+
+            var separatorIndex = trimmed.IndexOf('=');
+            if (separatorIndex <= 0) continue;
+
+            var key = trimmed[..separatorIndex].Trim();
+            var value = trimmed[(separatorIndex + 1)..].Trim();
+
+            Environment.SetEnvironmentVariable(key, value);
+        }
+    }
+
+    private static void ConfigureServices()
+    {
+        var baseUrl = Environment.GetEnvironmentVariable("API_BASE_URL")
+                      ?? "http://localhost:5011";
+
+        var services = new ServiceCollection();
+        services.AddApiClients(new ApiClientOptions { BaseAddress = baseUrl });
+        Services = services.BuildServiceProvider();
     }
 }

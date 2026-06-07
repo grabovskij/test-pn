@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using PnMaterials.Client.Services.Api;
 using PnMaterials.Client.ViewModels;
 using PnMaterials.Contracts.Dto;
@@ -12,8 +13,6 @@ public sealed partial class MaterialGroupListPage : Page
     {
         this.InitializeComponent();
 
-        // В полноценном приложении — из DI; в срезе достаточно прямого создания
-        // с заглушкой, т.к. реальный HTTP-клиент требует запущенного сервера.
         _viewModel = CreateViewModel();
         DataContext = _viewModel;
 
@@ -31,8 +30,8 @@ public sealed partial class MaterialGroupListPage : Page
 
     private static MaterialGroupListViewModel CreateViewModel()
     {
-        // Попытка получить зарегистрированный клиент через DI;
-        // при отсутствии — используем stub для автономной работы UI.
-        return new MaterialGroupListViewModel(new StubMaterialGroupApiClient());
+        var apiClient = App.Services?.GetService<IMaterialGroupApiClient>()
+                        ?? new StubMaterialGroupApiClient();
+        return new MaterialGroupListViewModel(apiClient);
     }
 }

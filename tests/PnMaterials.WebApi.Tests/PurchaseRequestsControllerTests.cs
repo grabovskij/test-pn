@@ -1,13 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using PnMaterials.Contracts;
 using PnMaterials.Contracts.Dto;
 
 namespace PnMaterials.WebApi.Tests;
 
-public class PurchaseRequestsControllerTests : IClassFixture<WebApplicationFactory<Program>>
+public class PurchaseRequestsControllerTests : IClassFixture<InMemoryWebApplicationFactory>
 {
     private readonly HttpClient _client;
 
@@ -16,7 +15,7 @@ public class PurchaseRequestsControllerTests : IClassFixture<WebApplicationFacto
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase
     };
 
-    public PurchaseRequestsControllerTests(WebApplicationFactory<Program> factory)
+    public PurchaseRequestsControllerTests(InMemoryWebApplicationFactory factory)
     {
         _client = factory.CreateClient();
     }

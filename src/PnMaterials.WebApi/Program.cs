@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication;
 using PnMaterials.Domain.Repositories;
 using PnMaterials.Domain.Services;
+using PnMaterials.Infrastructure;
 using PnMaterials.Infrastructure.Repositories;
 using PnMaterials.WebApi.Authorization;
 using PnMaterials.WebApi.Middleware;
@@ -22,19 +23,19 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(System.Text.Json.JsonNamingPolicy.CamelCase));
     });
 
-// --- Вариант 1: In-memory (по умолчанию) ---
-// Генераторы кодов/номеров
-builder.Services.AddSingleton<IMaterialCodeGenerator, SequentialMaterialCodeGenerator>();
-builder.Services.AddSingleton<IRequestNumberGenerator, SequentialRequestNumberGenerator>();
-
-// Репозитории (in-memory, singleton для сохранения состояния в памяти)
-builder.Services.AddSingleton<IMaterialGroupRepository, InMemoryMaterialGroupRepository>();
-builder.Services.AddSingleton<IMaterialRepository, InMemoryMaterialRepository>();
-builder.Services.AddSingleton<IPurchaseRequestRepository, InMemoryPurchaseRequestRepository>();
-
-// --- Вариант 2: EF Core + MSSQL (раскомментировать и убрать вариант 1) ---
-// builder.Services.AddEfCoreInfrastructure(
-//     builder.Configuration.GetConnectionString("PnMaterials")!);
+if (builder.Configuration.GetValue<bool>("UseEfCore"))
+{
+    builder.Services.AddEfCoreInfrastructure(
+        builder.Configuration.GetConnectionString("PnMaterials")!);
+}
+else
+{
+    builder.Services.AddSingleton<IMaterialCodeGenerator, SequentialMaterialCodeGenerator>();
+    builder.Services.AddSingleton<IRequestNumberGenerator, SequentialRequestNumberGenerator>();
+    builder.Services.AddSingleton<IMaterialGroupRepository, InMemoryMaterialGroupRepository>();
+    builder.Services.AddSingleton<IMaterialRepository, InMemoryMaterialRepository>();
+    builder.Services.AddSingleton<IPurchaseRequestRepository, InMemoryPurchaseRequestRepository>();
+}
 
 // Аутентификация: временная dev-заглушка, пропускающая все запросы.
 // TODO: Заменить DevBypassAuthHandler на реальную схему (например, JWT Bearer):

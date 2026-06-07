@@ -5,6 +5,8 @@ using PnMaterials.Domain.Services;
 using PnMaterials.Infrastructure;
 using PnMaterials.Infrastructure.Repositories;
 using PnMaterials.WebApi.Authorization;
+using Microsoft.EntityFrameworkCore;
+using PnMaterials.Infrastructure.Data;
 using PnMaterials.WebApi.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -68,6 +70,12 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    // Автоматическое применение миграций при старте в Development-окружении.
+    // GetService (не GetRequiredService): не падает в режиме in-memory, когда DbContext не зарегистрирован.
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetService<PnMaterialsDbContext>();
+    db?.Database.Migrate();
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();

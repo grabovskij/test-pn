@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PnMaterials.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9912d21a371eede12174b0ba84ba2a7fb0fc0490")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c12d7ec7c327207b5556d334921565efb5ed9e57")]
 [assembly: System.Reflection.AssemblyProductAttribute("PnMaterials.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PnMaterials.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -14,4 +14,16 @@ public interface IPurchaseRequestRepository
     Task<PurchaseRequest> AddAsync(DateTime? deliveryDate, IReadOnlyList<PurchaseRequestItem> items);
 
     Task UpdateAsync(PurchaseRequest request);
+
+    /// <summary>
+    /// Фильтрация заявок по набору необязательных критериев.
+    /// </summary>
+    Task<IReadOnlyList<PurchaseRequest>> FilterAsync(
+        IReadOnlyList<string>? numbers,
+        IReadOnlyList<string>? materialCodes,
+        string? materialNamePattern,
+        DateTime? deliveryDateFrom,
+        DateTime? deliveryDateTo,
+        string? status,
+        bool statusNotEqual);
 }

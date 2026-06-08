@@ -17,6 +17,7 @@ public sealed class PurchaseRequestListViewModel : ObservableObject
     {
         _apiClient = apiClient;
         LoadCommand = new RelayCommand(LoadAsync);
+        CreateCommand = new RelayCommand(CreateAsync);
     }
 
     public ObservableCollection<PurchaseRequestDto> Requests { get; } = new();
@@ -40,13 +41,23 @@ public sealed class PurchaseRequestListViewModel : ObservableObject
     public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
 
     public RelayCommand LoadCommand { get; }
+    public RelayCommand CreateCommand { get; }
 
     /// <summary>Действие при выборе заявки (навигация к карточке). Устанавливается страницей.</summary>
     public Action<string>? OpenRequestAction { get; set; }
 
+    /// <summary>Действие при создании новой заявки. Устанавливается страницей.</summary>
+    public Action? CreateRequestAction { get; set; }
+
     public void OpenRequest(PurchaseRequestDto request)
     {
         OpenRequestAction?.Invoke(request.Number);
+    }
+
+    private Task CreateAsync()
+    {
+        CreateRequestAction?.Invoke();
+        return Task.CompletedTask;
     }
 
     private async Task LoadAsync()

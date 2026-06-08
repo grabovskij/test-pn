@@ -138,4 +138,50 @@ internal sealed class StubPurchaseRequestApiClient : IPurchaseRequestApiClient
         _requests[index] = updated;
         return Task.FromResult(Result<PurchaseRequestDto>.Success(updated));
     }
+
+    public Task<Result<IReadOnlyList<PurchaseRequestReportRowDto>>> GetReportAsync(PurchaseRequestFilterDto filter)
+    {
+        var query = _requests.AsEnumerable();
+
+        if (filter.Numbers is { Count: > 0 })
+        {
+            var set = new HashSet<string>(filter.Numbers);
+            query = query.Where(r => set.Contains(r.Number));
+        }
+
+        if (filter.MaterialCodes is { Count: > 0 })
+        {
+            var set = new HashSet<string>(filter.MaterialCodes);
+            query = query.Where(r => r.Items.Any(i => set.Contains(i.MaterialCode)));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.MaterialNamePattern))
+        {
+            var pattern = filter.MaterialNamePattern.Trim().Replace("*", "");
+            query = query.Where(r => r.Items.Any(i =>
+                i.MaterialName.Contains(pattern, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        if (filter.DeliveryDateFrom.HasValue)
+            query = query.Where(r => r.DeliveryDate.Date >= filter.DeliveryDateFrom.Value.Date);
+
+        if (filter.DeliveryDateTo.HasValue)
+            query = query.Where(r => r.DeliveryDate.Date <= filter.DeliveryDateTo.Value.Date);
+
+        if (!string.IsNullOrWhiteSpace(filter.Status))
+        {
+            query = filter.StatusNotEqual
+                ? query.Where(r => !r.Status.Equals(filter.Status, StringComparison.OrdinalIgnoreCase))
+                : query.Where(r => r.Status.Equals(filter.Status, StringComparison.OrdinalIgnoreCase));
+        }
+
+        IReadOnlyList<PurchaseRequestReportRowDto> rows = query.Select(r => new PurchaseRequestReportRowDto
+        {
+            Number = r.Number,
+            DeliveryDate = r.DeliveryDate,
+            Status = r.Status
+        }).ToList();
+
+        return Task.FromResult(Result<IReadOnlyList<PurchaseRequestReportRowDto>>.Success(rows));
+    }
 }

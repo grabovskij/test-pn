@@ -1,8 +1,27 @@
+using System.Collections.ObjectModel;
 using PnMaterials.Client.Services.Api;
 using PnMaterials.Contracts;
 using PnMaterials.Contracts.Dto;
 
 namespace PnMaterials.Client.ViewModels;
+
+/// <summary>
+/// Редактируемая позиция заявки (для режима создания).
+/// </summary>
+public sealed class EditableItem : ObservableObject
+{
+    private string _materialCode = string.Empty;
+    private string _materialName = string.Empty;
+    private string _unit = "Piece";
+    private decimal _quantity;
+    private string? _note;
+
+    public string MaterialCode { get => _materialCode; set => SetProperty(ref _materialCode, value); }
+    public string MaterialName { get => _materialName; set => SetProperty(ref _materialName, value); }
+    public string Unit { get => _unit; set => SetProperty(ref _unit, value); }
+    public decimal Quantity { get => _quantity; set => SetProperty(ref _quantity, value); }
+    public string? Note { get => _note; set => SetProperty(ref _note, value); }
+}
 
 /// <summary>
 /// ViewModel карточки заявки на закупку.
@@ -60,7 +79,18 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
         DeleteStatusCommand = new RelayCommand(ExecuteDeleteAsync, () => IsDeleteAvailable);
         ReturnToWorkCommand = new RelayCommand(ExecuteReturnToWorkAsync, () => IsReturnToWorkAvailable);
         RestoreCommand = new RelayCommand(ExecuteRestoreAsync, () => IsRestoreAvailable);
+        AddItemCommand = new RelayCommand(AddItemAsync);
     }
+
+    // --- Режим создания ---
+
+    public bool IsNew => _number is null;
+    public bool IsExisting => !IsNew;
+
+    public ObservableCollection<EditableItem> EditableItems { get; } = new();
+    public RelayCommand AddItemCommand { get; }
+
+    public void RemoveItem(EditableItem item) => EditableItems.Remove(item);
 
     // --- Свойства данных ---
 
@@ -85,7 +115,7 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
     /// <summary>Адаптер для CalendarDatePicker (DateTimeOffset?).</summary>
     public DateTimeOffset? DeliveryDateOffset
     {
-        get => new DateTimeOffset(_deliveryDate);
+        get => _deliveryDate == default ? null : new DateTimeOffset(_deliveryDate);
         set
         {
             if (value.HasValue)
@@ -157,10 +187,40 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
 
     // --- Инициализация ---
 
+    public Task InitializeNewAsync()
+    {
+        _number = null;
+        OnPropertyChanged(nameof(Number));
+        OnPropertyChanged(nameof(IsNew));
+        OnPropertyChanged(nameof(IsExisting));
+        Title = "Новая заявка";
+        DeliveryDate = DateTime.Today.AddMonths(1);
+        Status = string.Empty;
+        IsEditing = true;
+        EditableItems.Clear();
+        EditableItems.Add(new EditableItem());
+        return Task.CompletedTask;
+    }
+
+    public async Task InitializeNewWithMaterialAsync(string materialCode, string materialName, string unit)
+    {
+        await InitializeNewAsync();
+
+        if (EditableItems.Count > 0)
+        {
+            var first = EditableItems[0];
+            first.MaterialCode = materialCode;
+            first.MaterialName = materialName;
+            first.Unit = unit;
+        }
+    }
+
     public async Task InitializeAsync(string number)
     {
         _number = number;
         OnPropertyChanged(nameof(Number));
+        OnPropertyChanged(nameof(IsNew));
+        OnPropertyChanged(nameof(IsExisting));
         await LoadCoreAsync();
     }
 
@@ -186,9 +246,6 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
 
     protected override async Task<bool> SaveCoreAsync()
     {
-        if (_number is null)
-            return false;
-
         // Клиентская валидация: дата поставки не в прошлом
         if (DeliveryDate.Date < DateTime.Today)
         {
@@ -197,16 +254,50 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
             return false;
         }
 
-        var dto = new UpdatePurchaseRequestDto { DeliveryDate = DeliveryDate };
-        var result = await _apiClient.UpdateAsync(_number, dto);
-
-        if (result.IsSuccess)
+        if (IsNew)
         {
-            ApplyDto(result.Value);
+            if (EditableItems.Count == 0)
+            {
+                ErrorMessage = "Заявка должна содержать хотя бы одну позицию";
+                return false;
+            }
+
+            var dto = new CreatePurchaseRequestDto
+            {
+                DeliveryDate = DeliveryDate,
+                Items = EditableItems.Select(i => new CreatePurchaseRequestItemDto
+                {
+                    MaterialCode = i.MaterialCode,
+                    MaterialName = i.MaterialName,
+                    Unit = i.Unit,
+                    Quantity = i.Quantity,
+                    Note = i.Note
+                }).ToList()
+            };
+
+            var result = await _apiClient.CreateAsync(dto);
+            if (result.IsSuccess)
+            {
+                ApplyDto(result.Value);
+                OnPropertyChanged(nameof(IsNew));
+                OnPropertyChanged(nameof(IsExisting));
+                return true;
+            }
+
+            HandleError(result.Error);
+            return false;
+        }
+
+        var updateDto = new UpdatePurchaseRequestDto { DeliveryDate = DeliveryDate };
+        var updateResult = await _apiClient.UpdateAsync(_number!, updateDto);
+
+        if (updateResult.IsSuccess)
+        {
+            ApplyDto(updateResult.Value);
             return true;
         }
 
-        HandleError(result.Error);
+        HandleError(updateResult.Error);
         return false;
     }
 
@@ -245,6 +336,12 @@ public sealed class PurchaseRequestCardViewModel : CardViewModelBase
             ApplyDto(result.Value);
         else
             ErrorMessage = result.Error.Message;
+    }
+
+    private Task AddItemAsync()
+    {
+        EditableItems.Add(new EditableItem());
+        return Task.CompletedTask;
     }
 
     // --- Вспомогательные ---

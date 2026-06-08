@@ -1,0 +1,57 @@
+<Page x:Class="PnMaterials.Client.Views.MaterialListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+  <Grid Padding="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Заголовок и кнопка «Создать» -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="16" Margin="0,0,0,16">
+      <TextBlock Text="Материалы"
+                 Style="{ThemeResource TitleTextBlockStyle}"
+                 VerticalAlignment="Center" />
+      <Button Content="Создать" Command="{Binding CreateCommand}" />
+    </StackPanel>
+
+    <!-- Сообщение об ошибке -->
+    <TextBlock Grid.Row="1"
+               Text="{Binding ErrorMessage}"
+               Foreground="Red"
+               Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}"
+               Margin="0,0,0,8" />
+
+    <!-- Индикатор загрузки -->
+    <ProgressRing Grid.Row="2"
+                  IsActive="{Binding IsLoading}"
+                  Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center" />
+
+    <!-- Список материалов -->
+    <ListView Grid.Row="2"
+              ItemsSource="{Binding Materials}"
+              IsItemClickEnabled="True"
+              ItemClick="OnMaterialClicked">
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Padding="8" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="{Binding Code}"
+                         Style="{ThemeResource BodyStrongTextBlockStyle}" />
+              <TextBlock Text="{Binding Name}"
+                         Style="{ThemeResource BodyTextBlockStyle}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Unit}"
+                       Style="{ThemeResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
+  </Grid>
+</Page>

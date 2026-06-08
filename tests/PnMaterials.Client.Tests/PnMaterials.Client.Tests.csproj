@@ -37,6 +37,10 @@
     <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\Result.cs" Link="Services\Result.cs" />
     <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\IMaterialGroupApiClient.cs" Link="Services\IMaterialGroupApiClient.cs" />
     <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\IPurchaseRequestApiClient.cs" Link="Services\IPurchaseRequestApiClient.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\Services\Api\IMaterialApiClient.cs" Link="Services\IMaterialApiClient.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\MaterialListViewModel.cs" Link="ViewModels\MaterialListViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\MaterialCardViewModel.cs" Link="ViewModels\MaterialCardViewModel.cs" />
+    <Compile Include="..\..\src\PnMaterials.Client\PnMaterials.Client\ViewModels\PurchaseRequestReportViewModel.cs" Link="ViewModels\PurchaseRequestReportViewModel.cs" />
   </ItemGroup>
 
 </Project>

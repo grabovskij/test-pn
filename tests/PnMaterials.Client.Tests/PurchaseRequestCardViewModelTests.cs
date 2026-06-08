@@ -260,6 +260,26 @@ public class PurchaseRequestCardViewModelTests
         Assert.True(vm.HasDeliveryDateError);
     }
 
+    // --- Создание заявки из карточки материала (F3) ---
+
+    [Fact]
+    public async Task InitializeNewWithMaterial_PreFillsFirstEditableItem()
+    {
+        var vm = CreateViewModel();
+        await vm.InitializeNewWithMaterialAsync("10000001", "Кабель ВВГнг 3x2.5", "Meter");
+
+        Assert.True(vm.IsNew);
+        Assert.True(vm.IsEditing);
+        Assert.Single(vm.EditableItems);
+
+        var item = vm.EditableItems[0];
+        Assert.Equal("10000001", item.MaterialCode);
+        Assert.Equal("Кабель ВВГнг 3x2.5", item.MaterialName);
+        Assert.Equal("Meter", item.Unit);
+        Assert.Equal(0m, item.Quantity);
+        Assert.Null(item.Note);
+    }
+
     [Fact]
     public async Task Save_ValidDeliveryDate_CallsUpdateAndExitsEditMode()
     {

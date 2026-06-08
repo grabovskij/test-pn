@@ -3,32 +3,24 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
-  <Grid Padding="24">
-    <StackPanel VerticalAlignment="Center"
-                HorizontalAlignment="Center"
-                Spacing="24">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
 
-      <TextBlock Text="PN-Materials"
-                 Style="{ThemeResource TitleTextBlockStyle}"
-                 HorizontalAlignment="Center" />
+    <!-- Верхнее меню -->
+    <MenuBar Grid.Row="0">
+      <MenuBarItem Title="Справочники">
+        <MenuFlyoutItem Text="Материалы" Click="OnMaterialsClick" />
+        <MenuFlyoutItem Text="Группы материалов" Click="OnMaterialGroupsClick" />
+      </MenuBarItem>
+      <MenuBarItem Title="Отчёты">
+        <MenuFlyoutItem Text="Отчёт по заявкам на закупку" Click="OnPurchaseRequestReportClick" />
+      </MenuBarItem>
+    </MenuBar>
 
-      <!-- Справочники -->
-      <StackPanel Spacing="8">
-        <TextBlock Text="Справочники"
-                   Style="{ThemeResource SubtitleTextBlockStyle}" />
-        <Button Content="Группы материалов"
-                Click="OnMaterialGroupsClick"
-                HorizontalAlignment="Stretch" />
-      </StackPanel>
-
-      <!-- Заявки -->
-      <StackPanel Spacing="8">
-        <TextBlock Text="Заявки"
-                   Style="{ThemeResource SubtitleTextBlockStyle}" />
-        <Button Content="Заявки на закупку"
-                Click="OnPurchaseRequestsClick"
-                HorizontalAlignment="Stretch" />
-      </StackPanel>
-    </StackPanel>
+    <!-- Контент -->
+    <Frame x:Name="ContentFrame" Grid.Row="1" />
   </Grid>
 </Page>

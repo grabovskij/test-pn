@@ -22,4 +22,7 @@ public sealed class PurchaseRequestApiClient : ApiClientBase, IPurchaseRequestAp
 
     public Task<Result<PurchaseRequestDto>> ChangeStatusAsync(string number, ChangeStatusDto dto)
         => PostAsync<PurchaseRequestDto>($"{BasePath}/{number}/status", dto);
+
+    public Task<Result<IReadOnlyList<PurchaseRequestReportRowDto>>> GetReportAsync(PurchaseRequestFilterDto filter)
+        => PostAsync<IReadOnlyList<PurchaseRequestReportRowDto>>($"{BasePath}/report", filter);
 }

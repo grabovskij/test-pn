@@ -23,9 +23,11 @@ public sealed class EfMaterialRepository : IMaterialRepository
 
     public async Task<Material> AddAsync(string name, string? description, UnitOfMeasure unit, Guid groupId)
     {
-        var nextValue = await _context.Database
-            .SqlQueryRaw<long>("SELECT NEXT VALUE FOR MaterialCodeSequence AS [Value]")
-            .FirstAsync();
+        var connection = _context.Database.GetDbConnection();
+        await _context.Database.OpenConnectionAsync();
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT NEXT VALUE FOR MaterialCodeSequence";
+        var nextValue = (long)(await command.ExecuteScalarAsync())!;
 
         var code = nextValue.ToString("D8");
         var material = new Material(code, name, description, unit, groupId);

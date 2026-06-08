@@ -10,10 +10,13 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
-    <!-- Заголовок -->
-    <TextBlock Grid.Row="0" Text="Заявки на закупку"
-               Style="{ThemeResource TitleTextBlockStyle}"
-               Margin="0,0,0,16" />
+    <!-- Заголовок и кнопка «Создать» -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="16" Margin="0,0,0,16">
+      <TextBlock Text="Заявки на закупку"
+                 Style="{ThemeResource TitleTextBlockStyle}"
+                 VerticalAlignment="Center" />
+      <Button Content="Создать" Command="{Binding CreateCommand}" />
+    </StackPanel>
 
     <!-- Сообщение об ошибке -->
     <TextBlock Grid.Row="1"

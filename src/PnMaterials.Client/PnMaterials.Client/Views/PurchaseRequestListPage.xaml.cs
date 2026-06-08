@@ -20,6 +20,8 @@ public sealed partial class PurchaseRequestListPage : Page
 
         _viewModel.OpenRequestAction = number =>
             Frame.Navigate(typeof(PurchaseRequestCardPage), number);
+        _viewModel.CreateRequestAction = () =>
+            Frame.Navigate(typeof(PurchaseRequestCardPage));
 
         Loaded += async (_, _) => await _viewModel.LoadCommand.ExecuteAsync();
     }

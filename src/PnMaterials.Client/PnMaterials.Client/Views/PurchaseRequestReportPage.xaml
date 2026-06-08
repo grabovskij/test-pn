@@ -1,0 +1,130 @@
+<Page x:Class="PnMaterials.Client.Views.PurchaseRequestReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+  <Grid Padding="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- Заголовок -->
+    <TextBlock Grid.Row="0"
+               Text="Отчёт по заявкам на закупку"
+               Style="{ThemeResource TitleTextBlockStyle}"
+               Margin="0,0,0,16" />
+
+    <!-- Фильтры -->
+    <StackPanel Grid.Row="1" Spacing="12" MaxWidth="600" HorizontalAlignment="Left" Margin="0,0,0,16">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Код заявки (через запятую)" Style="{ThemeResource CaptionTextBlockStyle}" />
+        <TextBox Text="{Binding NumbersText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 PlaceholderText="5000000001, 5000000002" />
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Код материала (через запятую)" Style="{ThemeResource CaptionTextBlockStyle}" />
+        <TextBox Text="{Binding MaterialCodesText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 PlaceholderText="10000001, 10000002" />
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Наименование материала (* — подстановка)" Style="{ThemeResource CaptionTextBlockStyle}" />
+        <TextBox Text="{Binding MaterialNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 PlaceholderText="Кабель*" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Дата поставки с" Style="{ThemeResource CaptionTextBlockStyle}" />
+          <CalendarDatePicker Date="{Binding DeliveryDateFromOffset, Mode=TwoWay}" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Дата поставки по" Style="{ThemeResource CaptionTextBlockStyle}" />
+          <CalendarDatePicker Date="{Binding DeliveryDateToOffset, Mode=TwoWay}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Bottom">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Статус заявки" Style="{ThemeResource CaptionTextBlockStyle}" />
+          <ComboBox x:Name="StatusComboBox"
+                    SelectedIndex="{Binding SelectedStatusIndex, Mode=TwoWay}"
+                    MinWidth="160">
+            <ComboBoxItem Content="(все)" />
+            <ComboBoxItem Content="СЗДН" Tag="Created" />
+            <ComboBoxItem Content="ВРБТ" Tag="InProgress" />
+            <ComboBoxItem Content="ВПЛН" Tag="Purchased" />
+            <ComboBoxItem Content="УДЛН" Tag="Deleted" />
+          </ComboBox>
+        </StackPanel>
+        <CheckBox Content="не равно"
+                  IsChecked="{Binding IsStatusNotEqual, Mode=TwoWay}"
+                  VerticalAlignment="Bottom"
+                  Margin="0,0,0,4" />
+      </StackPanel>
+
+      <Button Content="Найти" Command="{Binding SearchCommand}" Margin="0,8,0,0" />
+    </StackPanel>
+
+    <!-- Сообщение об ошибке -->
+    <TextBlock Grid.Row="2"
+               Text="{Binding ErrorMessage}"
+               Foreground="Red"
+               Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}"
+               Margin="0,0,0,8" />
+
+    <!-- Сообщение: нет результатов -->
+    <TextBlock Grid.Row="3"
+               Text="Заявок по заданным критериям выборки не найдено"
+               Visibility="{Binding ShowNoResults, Converter={StaticResource BoolToVisibilityConverter}}"
+               Margin="0,0,0,8"
+               Style="{ThemeResource BodyTextBlockStyle}" />
+
+    <!-- Индикатор загрузки -->
+    <ProgressRing Grid.Row="4"
+                  IsActive="{Binding IsLoading}"
+                  Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center" />
+
+    <!-- Таблица результатов -->
+    <ListView Grid.Row="4"
+              ItemsSource="{Binding Results}"
+              SelectionMode="None">
+      <ListView.HeaderTemplate>
+        <DataTemplate>
+          <Grid Padding="8" Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Код заявки" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="1" Text="Дата поставки" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="2" Text="Статус" FontWeight="SemiBold" />
+          </Grid>
+        </DataTemplate>
+      </ListView.HeaderTemplate>
+      <ListView.ItemTemplate>
+        <DataTemplate>
+          <Grid Padding="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="200" />
+              <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{Binding Number}" />
+            <TextBlock Grid.Column="1" Text="{Binding DeliveryDateDisplay}" />
+            <TextBlock Grid.Column="2" Text="{Binding StatusDisplay}" />
+          </Grid>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
+  </Grid>
+</Page>

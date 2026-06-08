@@ -9,4 +9,5 @@ public interface IPurchaseRequestApiClient
     Task<Result<PurchaseRequestDto>> CreateAsync(CreatePurchaseRequestDto dto);
     Task<Result<PurchaseRequestDto>> UpdateAsync(string number, UpdatePurchaseRequestDto dto);
     Task<Result<PurchaseRequestDto>> ChangeStatusAsync(string number, ChangeStatusDto dto);
+    Task<Result<IReadOnlyList<PurchaseRequestReportRowDto>>> GetReportAsync(PurchaseRequestFilterDto filter);
 }

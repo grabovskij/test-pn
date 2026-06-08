@@ -89,8 +89,9 @@
       </StackPanel>
     </StackPanel>
 
-    <!-- Список позиций -->
-    <StackPanel Grid.Row="4" Margin="0,16,0,0">
+    <!-- Позиции: только чтение (существующая заявка) -->
+    <StackPanel Grid.Row="4" Margin="0,16,0,0"
+                Visibility="{Binding IsExisting, Converter={StaticResource BoolToVisibilityConverter}}">
       <TextBlock Text="Позиции заявки"
                  Style="{ThemeResource SubtitleTextBlockStyle}"
                  Margin="0,0,0,8" />
@@ -111,6 +112,45 @@
               <TextBlock Grid.Column="3" Text="{Binding Quantity}" />
               <TextBlock Grid.Column="4" Text="{Binding Note}"
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Grid>
+          </DataTemplate>
+        </ListView.ItemTemplate>
+      </ListView>
+    </StackPanel>
+
+    <!-- Позиции: редактирование (новая заявка) -->
+    <StackPanel Grid.Row="4" Margin="0,16,0,0"
+                Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}">
+      <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,8">
+        <TextBlock Text="Позиции заявки"
+                   Style="{ThemeResource SubtitleTextBlockStyle}"
+                   VerticalAlignment="Center" />
+        <Button Content="Добавить позицию" Command="{Binding AddItemCommand}" />
+      </StackPanel>
+      <ListView ItemsSource="{Binding EditableItems}" SelectionMode="None">
+        <ListView.ItemTemplate>
+          <DataTemplate>
+            <Grid Padding="4" ColumnSpacing="8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBox Grid.Column="0" Text="{Binding MaterialCode, Mode=TwoWay}"
+                       PlaceholderText="Код" />
+              <TextBox Grid.Column="1" Text="{Binding MaterialName, Mode=TwoWay}"
+                       PlaceholderText="Наименование" />
+              <TextBox Grid.Column="2" Text="{Binding Unit, Mode=TwoWay}"
+                       PlaceholderText="Ед. изм." />
+              <TextBox Grid.Column="3" Text="{Binding Quantity, Mode=TwoWay}"
+                       PlaceholderText="Кол-во" />
+              <TextBox Grid.Column="4" Text="{Binding Note, Mode=TwoWay}"
+                       PlaceholderText="Примечание" />
+              <Button Grid.Column="5" Content="&#xE711;" FontFamily="Segoe MDL2 Assets"
+                      Click="OnRemoveItemClick" />
             </Grid>
           </DataTemplate>
         </ListView.ItemTemplate>

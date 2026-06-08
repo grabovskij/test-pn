@@ -30,5 +30,15 @@ public sealed partial class PurchaseRequestCardPage : Page
 
         if (e.Parameter is string number)
             await _viewModel.InitializeAsync(number);
+        else if (e.Parameter is MaterialForRequest m)
+            await _viewModel.InitializeNewWithMaterialAsync(m.MaterialCode, m.MaterialName, m.Unit);
+        else
+            await _viewModel.InitializeNewAsync();
+    }
+
+    private void OnRemoveItemClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: EditableItem item })
+            _viewModel.RemoveItem(item);
     }
 }

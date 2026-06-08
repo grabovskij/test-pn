@@ -9,13 +9,18 @@ public sealed partial class MainPage : Page
         this.InitializeComponent();
     }
 
-    private void OnMaterialGroupsClick(object sender, RoutedEventArgs e)
+    private void OnMaterialsClick(object sender, RoutedEventArgs e)
     {
-        Frame.Navigate(typeof(MaterialGroupListPage));
+        ContentFrame.Navigate(typeof(MaterialListPage));
     }
 
-    private void OnPurchaseRequestsClick(object sender, RoutedEventArgs e)
+    private void OnMaterialGroupsClick(object sender, RoutedEventArgs e)
     {
-        Frame.Navigate(typeof(PurchaseRequestListPage));
+        ContentFrame.Navigate(typeof(MaterialGroupListPage));
+    }
+
+    private void OnPurchaseRequestReportClick(object sender, RoutedEventArgs e)
+    {
+        ContentFrame.Navigate(typeof(PurchaseRequestReportPage));
     }
 }

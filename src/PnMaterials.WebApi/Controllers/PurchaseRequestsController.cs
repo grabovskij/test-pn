@@ -66,6 +66,30 @@ public sealed class PurchaseRequestsController : ControllerBase
         return ApiResponse<PurchaseRequestDto>.Ok(ToDto(request));
     }
 
+    [HttpPost("report")]
+    [Authorize(Policy = PolicyNames.Policies.RequestsRead)]
+    public async Task<ApiResponse<IReadOnlyList<PurchaseRequestReportRowDto>>> GetReportAsync(
+        [FromBody] PurchaseRequestFilterDto filter)
+    {
+        var requests = await _repository.FilterAsync(
+            filter.Numbers,
+            filter.MaterialCodes,
+            filter.MaterialNamePattern,
+            filter.DeliveryDateFrom,
+            filter.DeliveryDateTo,
+            filter.Status,
+            filter.StatusNotEqual);
+
+        var rows = requests.Select(r => new PurchaseRequestReportRowDto
+        {
+            Number = r.Number,
+            DeliveryDate = r.DeliveryDate,
+            Status = r.Status.ToString()
+        }).ToList();
+
+        return ApiResponse<IReadOnlyList<PurchaseRequestReportRowDto>>.Ok(rows);
+    }
+
     [HttpPost("{number}/status")]
     [Authorize(Policy = PolicyNames.Policies.RequestsChangeStatus)]
     public async Task<ApiResponse<PurchaseRequestDto>> ChangeStatusAsync(
